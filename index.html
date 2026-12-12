@@ -330,6 +330,22 @@ footer img{width:min(320px,70%);margin:0 auto 10px}
   .enemy .art img{max-height:115px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== VIDEO + SÍGUENOS (superpuesto) ===== */
+.intro-video{position:relative;margin-top:58px}
+.intro-video .video-frame{border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:#000;aspect-ratio:16/9;overflow:hidden}
+.intro-video .video-frame video{width:100%;height:100%;object-fit:contain;display:block}
+.follow{position:absolute;top:clamp(8px,2vw,20px);right:clamp(8px,2vw,20px);z-index:3;display:flex;flex-direction:column;gap:6px;padding:10px 12px;background-color:var(--yellow);--dot:rgba(196,42,28,.22);transform:rotate(2deg);width:max-content;max-width:60%;box-shadow:4px 4px 0 var(--ink)}
+.follow h2{font-family:var(--display);font-weight:400;font-size:clamp(1.1rem,2.4vw,1.7rem);line-height:1;margin:0;letter-spacing:.03em;color:var(--red)}
+.follow .btn{text-align:center;font-size:clamp(.8rem,1.6vw,1.05rem);padding:.2em .7em;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.follow .btn.ig{background:var(--red);color:#fffdf6}
+.follow .btn.yt{background:var(--paper)}
+@media (max-width:520px){
+  .intro-video .video-frame{border-width:4px;box-shadow:5px 5px 0 var(--ink)}
+  .follow{top:6px;right:6px;left:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;padding:4px 6px;max-width:calc(100% - 12px);transform:none;box-shadow:2px 2px 0 var(--ink);border-width:2px}
+  .follow h2{font-size:.95rem;width:100%;text-align:center}
+  .follow .btn{font-size:.72rem;padding:.15em .5em;flex:1}
+}
 </style>
 </head>
 <body>
@@ -361,6 +377,18 @@ footer img{width:min(320px,70%);margin:0 auto 10px}
       <span class="caption blue">Treehouse Studios · Zapopan, Jalisco</span>
     </div>
   </header>
+
+  <!-- ===================== VIDEO + SÍGUENOS ===================== -->
+  <section class="intro-video" aria-label="Video de Cebollín">
+    <div class="video-frame">
+      <video src="v/cebollin-carrera.mp4" autoplay muted loop playsinline controls aria-label="Cebollín corriendo y atacando"></video>
+    </div>
+    <aside class="panel halftone follow">
+      <h2>¡Síguenos!</h2>
+      <a class="btn ig" href="https://www.instagram.com/cebollingame/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn yt" href="https://www.youtube.com/@cebollingame" target="_blank" rel="noopener">YouTube</a>
+    </aside>
+  </section>
 
   <section class="tagline">
     <h1>Platformer narrativo 2.5D de <span>acción acrobática</span>, con alma de jazz.</h1>
